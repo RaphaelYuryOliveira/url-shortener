@@ -6,7 +6,11 @@ from django.utils import timezone
 from datetime import timedelta
 
 def create_short_url(data: dict) -> Url:
-    short_code = generate_short_code()
+    if data['custom_code']:
+        short_code = data['custom_code']
+    else:
+        short_code = generate_short_code()
+
     expiration = timezone.now() + timedelta(hours=1)
     
     new_url = Url.objects.create(
