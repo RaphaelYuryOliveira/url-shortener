@@ -4,10 +4,15 @@ from django.db import models
 from app.models.url_model import Url
 from django.utils import timezone
 from datetime import timedelta
+from app.exceptions import InvalidCode
 
 def create_short_url(data: dict) -> Url:
-    if data['custom_code']:
-        short_code = data['custom_code']
+    if data.get('custom_code'):
+
+        if Url.objects.filter(short_code=data.get('custom_code')).exists():
+            raise InvalidCode('Invalid Code')
+
+        short_code = data.get('custom_code')
     else:
         short_code = generate_short_code()
 

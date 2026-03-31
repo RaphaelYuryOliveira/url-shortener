@@ -3,3 +3,6 @@ class UrlExpired(Exception):
 
 class UrlNotFound(Exception):
     pass
+
+class InvalidCode(Exception):
+    pass
